@@ -1,0 +1,41 @@
+{
+  "Spanish Latte": {
+    "ingredients": ["Espresso", "Milk", "Sweetened condensed milk"],
+    "milkOptions": ["Whole Milk", "Almond Milk", "Coconut Milk"],
+    "servingOptions": ["Hot", "Iced"]
+  },
+  "Cappuccino": {
+    "ingredients": ["Espresso", "Steamed milk", "Milk foam"],
+    "milkOptions": ["Whole Milk", "Almond Milk", "Coconut Milk"],
+    "servingOptions": ["Hot"]
+  },
+  "Iced Vanilla Latte": {
+    "ingredients": ["Espresso", "Milk", "Vanilla syrup", "Ice"],
+    "milkOptions": ["Whole Milk", "Almond Milk", "Coconut Milk"],
+    "sweetnessOptions": ["Regular", "Less Sweet"]
+  },
+  "Matcha Latte": {
+    "ingredients": ["Matcha powder", "Milk"],
+    "milkOptions": ["Whole Milk", "Almond Milk", "Coconut Milk"],
+    "servingOptions": ["Hot", "Iced"]
+  },
+  "Lotus Cheesecake": {
+    "ingredients": [
+      "Lotus biscuit base with butter",
+      "Cream cheese filling with sugar, eggs, and vanilla",
+      "Lotus spread and crushed Lotus biscuits"
+    ]
+  },
+  "Chocolate Cookie": {
+    "ingredients": ["Flour", "Butter", "Brown sugar", "Eggs", "Chocolate chunks"],
+    "servingOptions": ["Warm", "Room Temperature"]
+  },
+  "Chocolate Brownie": {
+    "ingredients": ["Dark chocolate", "Butter", "Sugar", "Eggs", "Flour", "Cocoa powder"],
+    "addOns": ["Vanilla ice cream"]
+  },
+  "Blueberry Muffin": {
+    "ingredients": ["Flour", "Butter", "Sugar", "Eggs", "Milk", "Baking powder", "Vanilla", "Blueberries"],
+    "description": "Golden on top and soft inside."
+  }
+}

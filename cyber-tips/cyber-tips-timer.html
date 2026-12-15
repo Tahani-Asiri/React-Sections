@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cyber Tips</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        background-color: #f8f1f3;
+        color: #35232a;
+        font-family: Arial, sans-serif;
+      }
+
+      #root {
+        width: 100%;
+        max-width: 420px;
+      }
+
+      .card {
+        padding: 32px 24px;
+        text-align: center;
+        background-color: white;
+        border-top: 5px solid #782746;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(78, 30, 48, 0.1);
+      }
+
+      h1 {
+        margin: 0;
+        color: #782746;
+      }
+
+      .tip {
+        min-height: 3.2em;
+        margin: 24px 0;
+        font-size: 18px;
+        line-height: 1.6;
+      }
+
+      button {
+        padding: 11px 24px;
+        border: none;
+        border-radius: 8px;
+        background-color: #782746;
+        color: white;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #5d1d36;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <script
+      src="https://unpkg.com/react@18/umd/react.development.js"
+      crossorigin
+    ></script>
+    <script
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+      crossorigin
+    ></script>
+
+    <script>
+      // النصائح اللي نعرضها في البطاقة
+      const tips = [
+        "Use a unique password for each account.",
+        "Turn on two-factor authentication.",
+        "Check the sender before opening an attachment.",
+        "Lock your screen when you leave your desk."
+      ];
+
+      function App() {
+        // نبدأ من أول نصيحة في المصفوفة
+        const [tipIndex, setTipIndex] = React.useState(0);
+
+        function showNextTip() {
+          setTipIndex(function (currentIndex) {
+            // بعد آخر نصيحة نرجع للأولى
+            return (currentIndex + 1) % tips.length;
+          });
+        }
+
+        // نغيّر النصيحة تلقائيًا كل 10 ثوانٍ
+        React.useEffect(function () {
+          const timer = setInterval(showNextTip, 5000);
+
+          return function () {
+            clearInterval(timer);
+          };
+        }, []);
+
+        return React.createElement(
+          "main",
+          { className: "card" },
+          React.createElement("h1", null, "Cyber Tips"),
+          React.createElement("p", { className: "tip" }, tips[tipIndex]),
+          React.createElement(
+            "button",
+            { type: "button", onClick: showNextTip },
+            "Next Tip"
+          )
+        );
+      }
+
+      // نعرض التطبيق داخل عنصر root
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(React.createElement(App));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,177 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+  font-family: "Roboto Mono", monospace;
+  color: #392a27;
+  background-color: #faf3ea;
+  border-bottom: 1.6rem solid #78354b;
+  min-height: 100vh;
+  padding: 3.2rem 2.4rem 6rem;
+}
+
+.container {
+  max-width: 80rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4.8rem;
+}
+
+.header {
+  align-self: stretch;
+}
+
+.header h1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6rem;
+  color: #78354b;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: clamp(2.8rem, 7vw, 5.2rem);
+  font-weight: 500;
+  letter-spacing: 3px;
+}
+
+.header h1::before,
+.header h1::after {
+  content: "";
+  width: 4rem;
+  height: 3px;
+  background-color: #b98a67;
+}
+
+.menu {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3.2rem;
+}
+
+.menu h2 {
+  padding: 1rem 0;
+  border-block: 2px solid currentColor;
+  color: #78354b;
+  font-size: 2.2rem;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.menu > p {
+  max-width: 55rem;
+  font-size: 1.5rem;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.pizzas {
+  width: 100%;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.4rem;
+}
+
+.pizza {
+  display: flex;
+  gap: 1.6rem;
+  padding: 2rem;
+  border: 1px solid #e3cec2;
+  border-radius: 1.2rem;
+  background-color: #fffaf5;
+}
+
+.pizza img {
+  width: 9rem;
+  aspect-ratio: 1;
+  object-fit: cover;
+  align-self: start;
+  border-radius: 0.8rem;
+}
+
+.pizza div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.pizza h3 {
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+.pizza p {
+  font-size: 1.4rem;
+  font-style: italic;
+  line-height: 1.5;
+  margin-bottom: auto;
+}
+
+.pizza span {
+  color: #78354b;
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+.pizza.sold-out {
+  color: #655b58;
+  background-color: #eee5df;
+}
+
+.pizza.sold-out span {
+  color: inherit;
+}
+
+.pizza.sold-out img {
+  filter: grayscale(1);
+}
+
+.footer {
+  font-size: 1.4rem;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.order {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.btn {
+  border: none;
+  border-radius: 0.8rem;
+  background-color: #78354b;
+  color: #fff;
+  padding: 1.2rem 2.8rem;
+  font-family: inherit;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn:hover {
+  background-color: #5e293b;
+}
+
+@media (max-width: 600px) {
+  .pizzas {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+}
