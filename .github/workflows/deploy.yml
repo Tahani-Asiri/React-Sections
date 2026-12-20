@@ -32,7 +32,7 @@ jobs:
           for project in cofe-menu cyber-tips steps; do
             (
               cd "$project"
-              npm ci
+              npm install --no-audit --no-fund
               CI=false PUBLIC_URL="/React-Sections/$project" npm run build
             )
 
