@@ -1,0 +1,88 @@
+name: Deploy React Sections
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build React projects
+        run: |
+          mkdir -p site
+
+          for project in cofe-menu cyber-tips steps; do
+            (
+              cd "$project"
+              npm ci
+              CI=false PUBLIC_URL="/React-Sections/$project" npm run build
+            )
+
+            cp -r "$project/build" "site/$project"
+          done
+
+      - name: Create home page
+        run: |
+          cat > site/index.html <<'EOF'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>React Sections</title>
+            <style>
+              body {
+                font-family: Arial, sans-serif;
+                background: #f3e8ef;
+                text-align: center;
+                padding: 40px 15px;
+                color: #642d47;
+              }
+              a {
+                display: block;
+                max-width: 300px;
+                margin: 15px auto;
+                padding: 18px;
+                background: #642d47;
+                color: white;
+                border-radius: 12px;
+                text-decoration: none;
+              }
+            </style>
+          </head>
+          <body>
+            <h1>React Sections</h1>
+            <a href="./cofe-menu/">Cafe Menu</a>
+            <a href="./cyber-tips/">Cyber Tips</a>
+            <a href="./steps/">Steps</a>
+          </body>
+          </html>
+          EOF
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
